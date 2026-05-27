@@ -89,7 +89,7 @@ export default function App() {
           
           {/* Crucial feedback text centered exactly as requested */}
           <p className="text-neutral-400 font-medium text-[15px] leading-relaxed px-4 max-w-[280px] sm:max-w-xs mx-auto">
-            You have scanned the wrong QR Code. Please try again!
+            You have scanned the wrong QR Code.
           </p>
         </motion.div>
       </main>
