@@ -4,8 +4,6 @@
  */
 
 import { motion } from "motion/react";
-// @ts-ignore
-import tikiLogo from "./assets/images/tiki_logo_1779885708669.png";
 
 export default function App() {
   return (
@@ -48,11 +46,11 @@ export default function App() {
           <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-[#ff4d4d] rounded-bl-[12px]" />
           <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-[#ff4d4d] rounded-br-[12px]" />
           
-          {/* Main Logo Container displaying the Tiki custom image */}
+          {/* Main Logo Container displaying the custom image */}
           <div className="w-full h-full rounded-[20px] overflow-hidden bg-[#1a1a1a] flex items-center justify-center p-3 relative">
             <img 
-              src={tikiLogo} 
-              alt="Tiki Logo" 
+              src="/assets/Asset_1.png" 
+              alt="Logo" 
               className="w-full h-full object-contain object-center filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
               referrerPolicy="no-referrer"
             />
