@@ -7,6 +7,24 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Loader2 } from "lucide-react";
 
+// Pre-configured stable array of fire embers to ensure ultra-smooth performance and prevent recreation on render.
+const EMBERS = Array.from({ length: 32 }, (_, i) => {
+  const size = (i % 3 === 0 ? 1.5 : i % 3 === 1 ? 3 : 4) + Math.random() * 1.5;
+  const isAmber = i % 2 === 0;
+  return {
+    id: i,
+    left: `${(i * 3.1) % 100}%`, // Determinate pseudo-random dispersion across the width
+    size,
+    duration: 6 + (i % 5) * 2 + Math.random() * 2, // 6s to 16s range
+    delay: (i % 10) * 1.2 + Math.random() * 1.5, // staggered starts
+    drift: (i % 2 === 0 ? 30 : -30) + (Math.random() * 15 - 7.5), // drift path drift offset
+    color: isAmber ? "#f59e0b" : "#ff4d4d", // elegant blend of amber gold and crimson ruby
+    shadow: isAmber 
+      ? "0 0 8px rgba(245, 158, 11, 0.8)" 
+      : "0 0 8px rgba(255, 77, 77, 0.8)",
+  };
+});
+
 export default function App() {
   const [isEnabled, setIsEnabled] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -51,6 +69,39 @@ export default function App() {
 
   return (
     <div className="relative flex flex-col items-center justify-center min-h-screen bg-[#050505] text-[#ffffff] p-6 font-sans select-none overflow-hidden">
+      {/* Floating Ambient Fire Embers Overlay */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        {EMBERS.map((ember) => (
+          <motion.div
+            key={ember.id}
+            initial={{ 
+              y: "115vh", 
+              x: 0, 
+              opacity: 0,
+            }}
+            animate={{ 
+              y: "-15vh",
+              x: [0, ember.drift, -ember.drift, 0],
+              opacity: [0, 0.8, 0.4, 0],
+            }}
+            transition={{
+              duration: ember.duration,
+              repeat: Infinity,
+              delay: ember.delay,
+              ease: "linear",
+            }}
+            className="absolute rounded-full"
+            style={{
+              left: ember.left,
+              width: `${ember.size}px`,
+              height: `${ember.size}px`,
+              backgroundColor: ember.color,
+              boxShadow: ember.shadow,
+            }}
+          />
+        ))}
+      </div>
+
       <AnimatePresence mode="wait">
         {isLoading ? (
           <motion.div
